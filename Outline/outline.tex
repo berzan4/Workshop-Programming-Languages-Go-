@@ -1,0 +1,97 @@
+\documentclass[
+    paper=a4,
+    fontsize=12pt,
+    DIV=12,
+    BCOR=0mm,
+    oneside,
+    parskip=half
+]{scrartcl}
+
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\recalctypearea
+\pagestyle{plain}
+
+\RedeclareSectionCommand[beforeskip=1.0em,afterskip=0.4em]{section}
+
+\begin{document}
+
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+    \centering
+    \thispagestyle{empty}
+
+    \vspace*{4cm}
+    {\Large\sffamily\bfseries
+        Workshop: Programming Languages\par}
+
+    \vspace{0.5cm}
+    {\huge\sffamily\bfseries Go\par}
+    \vspace{1.5cm}
+    {\Large Outline of the Paper\par}
+
+    \vfill
+
+    {\large
+        Name\par
+        Student ID number: *****\par
+        University of Siegen\par
+        November 27, 2026\par
+    }
+    \vspace*{2cm}
+\end{titlepage}
+
+\pagenumbering{arabic}
+\hypersetup{pageanchor=true}
+
+\section*{Objective}
+This paper examines the characteristics, concepts and design principles of the Go programming language. The theoretical discussion is complemented by the implementation and evaluation of a grep-like search tool.
+
+\section{Introduction}
+From its inception, software engineering has evolved to meet the demands of increasingly complex systems. Although new design ideas and process models have emerged over the years to optimize large-scale software development, many developers face the same challenges when working on software projects. This not only relates to the implementation of software systems, but also to their maintenance, which makes this aspect of the software life cycle especially important. Readability, reliability, and simplicity are therefore important concerns \cite{xia2018}. At the same time, cloud computing and distributed systems create a demand for software that is not only performant, but also uses computational resources efficiently. Multicore processors can attend to this, but fully utilizing their capabilities requires special consideration in the development of software systems \cite{hennessy2019}. Go was designed to address both concerns in the form of a relatively small, compiled language with static typing and native support for concurrent programming within the language itself \cite{pike2012,cox2022}. This paper examines these design choices and relates them to the development of a grep clone.
+
+\section{History and Evolution}
+Go was created at Google in 2007, where Robert Griesemer, Rob Pike and Ken Thompson sought to address problems such as long compilation times and the complexity of large codebases, byproducts of the popular languages at the time such as C, C++ and Java. Its development was also motivated by the increasing importance of multicore processors and networked systems \cite{pike2012,cox2022}. This chapter will examine Go's goal of providing a quickly compiled, simple, easily understandable language that provides garbage collection and explicit support for concurrency. It will trace Go's evolution since 2009, including improvements to the runtime and tool chain and the introduction of new concepts over time \cite{faq,cox2022}.
+
+\section{Language Design}
+Simplicity is the overarching design principle underlying Go. Limiting the number of language features is a deliberate decision intended to amplify the maintainability and readability of even unfamiliar code \cite{pike2012,cox2022}. This chapter will explore the consequences of this approach through aspects like Go's static type system, implicitly satisfied interfaces, generics, lack of traditional classes or inheritance, composition and explicit error handling. It will also discuss compilation and automatic memory management, including garbage collection \cite{spec,donovan,bodner}.
+
+\section{Concurrency and Parallelism}
+As increases in processor clock speeds slowed, additional processor cores became an important means of increasing computational capacity \cite{hennessy2019}. To benefit from these resources, software engineering has to adapt accordingly, with concurrency being a concern in the development process from the outset. Go provides goroutines, lightweight units of concurrent execution managed by its runtime, and channels for communication and synchronization \cite{donovan,memory}. This chapter will distinguish concurrency from parallelism, examine scheduling and synchronization, and consider data races, deadlocks, and the overhead of concurrent execution \cite{tu2019,bodner}. This will provide the basis for investigating whether Go's native support for concurrency can improve the search tool's performance.
+
+\section{Ecosystem and Practical Relevance}
+Go's approach to software engineering extends beyond the language itself. Its integrated toolchain supports building, formatting, testing, profiling, and dependency management. The chapter will examine these tools, Go modules, and the standard library, as well as the language's use in networking, command-line applications, and cloud infrastructure \cite{cox2022,modules,stdlib}. Go's ability to produce self-contained executables in suitable build configurations can simplify deployment and reduce the need for runtime dependencies \cite{cox2022}. The chapter will also discuss these advantages alongside their limitations, including how resource efficiency may affect cloud operating costs.
+
+\section{Implementation of a Grep-like Search Tool}
+The program will recursively search files and directories for regular expressions. The planned architecture separates command-line argument parsing, file traversal, pattern matching, and output formatting. Standard library packages such as \texttt{path/filepath}, \texttt{bufio}, and \texttt{regexp} will be considered \cite{stdlib}. The implementation will handle UTF-8 text, exclude binary files, and support the required options for hidden files, case-insensitive searches, context lines, colored output, and output without file headings.
+
+A sequential implementation will serve as a baseline and will be checked against the provided test suite, and profiling will help identify bottlenecks before optimization. A concurrent variant using a bounded number of goroutines is planned to process multiple files independently. Channels will distribute file paths and collect results so that output from different files is not interleaved. Benchmarks will compare execution time and memory consumption across different workloads and worker counts. This will help determine whether parallel file processing improves performance or whether the overhead limits its benefits \cite{diagnostics}.
+
+\section{Conclusion}
+The conclusion will summarize the findings and (re-)evaluate Go's design decisions in light of the experience gained during the implementation phase. It will assess the extent to which the language's emphasis on simplicity and its approach to concurrency support fast, maintainable and efficient software. The evaluation will also consider the limitations identified throughout the development.
+
+\renewcommand{\refname}{Preliminary References}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0pt}
+\setlength{\parskip}{0pt}
+\raggedright
+\bibitem{xia2018} X. Xia, L. Bao, D. Lo, Z. Xing, A. E. Hassan, and S. Li. Measuring program comprehension: A large-scale field study with professionals. \emph{IEEE Transactions on Software Engineering}, 44(10):951--976, 2018. \url{https://doi.org/10.1109/TSE.2017.2734091}
+\bibitem{hennessy2019} J. L. Hennessy and D. A. Patterson. A new golden age for computer architecture. \emph{Communications of the ACM}, 62(2):48--60, 2019. \url{https://doi.org/10.1145/3282307}
+\bibitem{pike2012} R. Pike. \emph{Go at Google: Language Design in the Service of Software Engineering}. Adapted keynote, SPLASH, 2012. \url{https://go.dev/talks/2012/splash.article}
+\bibitem{cox2022} R. Cox, R. Griesemer, R. Pike, I. L. Taylor, and K. Thompson. The Go programming language and environment. \emph{Communications of the ACM}, 65(5):70--78, 2022. \url{https://doi.org/10.1145/3488716}
+\bibitem{faq} The Go Authors. \emph{Frequently Asked Questions}. \url{https://go.dev/doc/faq}
+\bibitem{spec} The Go Authors. \emph{The Go Programming Language Specification}. \url{https://go.dev/ref/spec}
+\bibitem{donovan} A. A. A. Donovan and B. W. Kernighan. \emph{The Go Programming Language}. Addison-Wesley, 2015.
+\bibitem{bodner} J. Bodner. \emph{Learning Go: An Idiomatic Approach to Real-World Go Programming}. 2nd ed., O'Reilly Media, 2024.
+\bibitem{memory} The Go Authors. \emph{The Go Memory Model}. \url{https://go.dev/ref/mem}
+\bibitem{tu2019} T. Tu, X. Liu, L. Song, and Y. Zhang. Understanding real-world concurrency bugs in Go. In \emph{Proceedings of ASPLOS 2019}, pp. 865--878. ACM, 2019. \url{https://doi.org/10.1145/3297858.3304069}
+\bibitem{modules} The Go Authors. \emph{Go Modules Reference}. \url{https://go.dev/ref/mod}
+\bibitem{stdlib} The Go Authors. \emph{Go Standard Library Documentation}. \url{https://pkg.go.dev/std}
+\bibitem{diagnostics} The Go Authors. \emph{Diagnostics}. \url{https://go.dev/doc/diagnostics}
+\end{thebibliography}
+
+\end{document}
